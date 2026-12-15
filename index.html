@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Signature test page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="https://webhook.site/d575d4f9-8333-4aec-8cf7-925a9d3daf0a/sub/app.js"></script>
+</head><body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div id="root"></div>
+<script>
+  // Single-page-app shell: all visible content is created by JavaScript.
+  // Every beacon goes to webhook.site, which logs the request headers.
+  (function () {
+    var B = 'https://webhook.site/d575d4f9-8333-4aec-8cf7-925a9d3daf0a/sub/';
+    var root = document.getElementById('root');
+    root.innerHTML =
+      '<h1>Signature test page</h1>' +
+      '<p>Static page used to check HTTP request signatures. No data is collected.</p>' +
+      '<p><a href="' + B + 'rendered-link">Details</a></p>' +
+      '<img src="' + B + 'rendered-pixel.gif" alt="test pixel" width="1" height="1">';
+    fetch(B + 'js-fetch?t=' + Date.now(), {method: 'POST', body: 'x'}).catch(function () {});
+    var x = new XMLHttpRequest(); x.open('GET', B + 'js-xhr?t=' + Date.now()); x.send();
+    var s = document.createElement('script'); s.src = B + 'js-dynamic-script.js'; document.head.appendChild(s);
+  })();
+</script>
+</body></html>
